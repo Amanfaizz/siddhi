@@ -1,7 +1,10 @@
 import type { Metadata, Viewport } from 'next';
 import '@fontsource-variable/inter';
 import '@fontsource-variable/fraunces';
+import '@fontsource-variable/source-sans-3';
+import '@fontsource/space-mono/400.css';
 import '../src/styles/index.css';
+import '../src/marketing/styles/marketing.css';
 import { PWARegister } from '../src/components/PWARegister';
 
 export const metadata: Metadata = {

@@ -4,7 +4,9 @@ Siddhi is an Individualized Education Program (IEP) tracking platform for school
 
 ## Application architecture
 
-- **Next.js App Router** is the sole application runtime and serves both the frontend and same-origin `/api/v1` server routes.
+- **Next.js App Router** is the sole application runtime and serves the public Siddhi landing pages, existing role-based login, authenticated workspaces, and same-origin `/api/v1` server routes from one origin.
+- The root route (`/`) is the public landing page; `/ngo` and `/about` are public information pages; `/login` remains the existing role-based login screen; authenticated workspaces continue under their existing paths.
+- Landing-page Sign in buttons navigate to the same-origin `/login` route. The marketing styles are scoped to `.landing-site` so they do not override the authenticated application UI.
 - Next.js server handlers connect directly to PostgreSQL using `pg`; authentication uses Argon2 password hashes, signed access JWTs, rotating refresh tokens, and HttpOnly cookies.
 - Role and student access checks are enforced in the server layer. Guardian visibility and staff assignment rules are applied to student data.
 - Excel exports are generated in the Next.js server using ExcelJS.
@@ -13,11 +15,10 @@ Siddhi is an Individualized Education Program (IEP) tracking platform for school
 ## Repository map
 
 ```text
-backend/       Legacy API reference, SQLAlchemy models, Alembic migrations, demo seed
-frontend/      Next.js App Router, server API, PostgreSQL integration, UI
+backend/       SQLAlchemy models, Alembic migrations, and synthetic demo seed tooling
+frontend/      Single Next.js app: public landing pages, login, workspaces, and server API
 scripts/       Local database setup helpers
 docs/          Design, implementation plan, local setup, and schema documentation
-vercel.json    Single Next.js Vercel project configuration
 ```
 
 ## Requirements
@@ -148,9 +149,19 @@ Backend schema/seed code is still Python-based tooling; it is not part of the de
 
 ## Vercel deployment
 
-The repository root is the Vercel Root Directory. `vercel.json` builds the Next.js app from `frontend/`. Required environment variables include `DATABASE_URL` and `SECRET_KEY`. Set `FRONTEND_ORIGIN` to the deployed origin. For password resets, configure `SMTP_HOST`, `SMTP_PORT`, `SMTP_USERNAME`, `SMTP_PASSWORD`, and `SMTP_FROM`.
+Deploy the unified Next.js application as one Vercel project:
 
-Apply schema migrations against the target PostgreSQL database before deploying schema changes. Do not run the demo seed against production by default.
+- **Git repository:** `c-yogeetha/siddhi`
+- **Root Directory:** `frontend`
+- **Framework:** Next.js (auto-detected)
+- **Install / Build / Output:** Vercel defaults (`npm install` or lockfile-based install, `npm run build`, `.next`)
+- **Production branch:** use `feature/landing-site` until its integration is merged to `main`; then switch the Vercel production branch to `main`.
+
+Required production environment variables include `DATABASE_URL` (a reachable PostgreSQL connection string) and `SECRET_KEY` (a long, randomly generated signing secret). Set `FRONTEND_ORIGIN` to the production origin, for example `https://siddhi.bchbenjamin.in`. For password-reset email delivery, configure `SMTP_HOST`, `SMTP_PORT`, `SMTP_USERNAME`, `SMTP_PASSWORD`, and `SMTP_FROM`.
+
+The public landing page, role-based login, authenticated workspaces, and API routes are served from the same origin. Landing-page Sign in buttons route to `/login` without changing domains.
+
+Apply schema migrations against the target PostgreSQL database before deploying schema changes. Do not run the synthetic demo seed against production by default.
 
 ## Documentation
 

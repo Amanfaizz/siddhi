@@ -1,8 +1,9 @@
 import Link from "next/link";
-import "./not-found.css";
+import { LandingLayout } from "../src/marketing/LandingLayout";
 
 export default function NotFound() {
   return (
+    <LandingLayout>
     <section className="not-found section--dark">
       <div className="page-container not-found__inner">
         <p className="eyebrow">404 / PAGE NOT FOUND</p>
@@ -15,5 +16,6 @@ export default function NotFound() {
         </Link>
       </div>
     </section>
+    </LandingLayout>
   );
 }
