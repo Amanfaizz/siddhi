@@ -8,6 +8,17 @@
 
 ---
 
+## Unified landing + application integration — 2026-11-29
+
+- Integrated the public landing page into the existing `frontend/` Next.js application instead of deploying a second Next.js project.
+- `/` renders the Siddhi landing page; `/ngo` and `/about` render the public information pages.
+- `/login`, `/forgot-password`, `/reset-password`, authenticated workspaces, and `/api/*` continue through the existing app and same-origin API routes.
+- All marketing Sign in links now target the same-origin `/login` route.
+- Marketing styles are scoped under `.landing-site` to avoid changing authenticated application styles.
+- Removed the obsolete standalone `landing/` app and old root-level Vercel build config. Vercel Root Directory must be `frontend` so Next.js is detected from its package manifest.
+- Verified: `npm ci`, `npm run build`, `npx tsc --noEmit`, `npm test -- --run` (13 tests), `npm run lint` (0 errors; 7 pre-existing `any` warnings), `npm audit --omit=dev --audit-level=high` (0 vulnerabilities).
+- Deployment is not yet performed. Production still requires `DATABASE_URL`, `SECRET_KEY`, the target PostgreSQL schema to be migrated, and authorization to attach `siddhi.bchbenjamin.in` to the Vercel project.
+
 ## Completed in this migration pass
 
 ### 1. Next.js application runtime
@@ -65,8 +76,8 @@ Executed in `/home/user/Projects/siddhi/frontend`:
 | `git diff --check` | Pass |
 
 ### Vercel preview
-- Latest verified preview: `https://siddhi-lk049nt40-bchbenjamin.vercel.app`
-- Preview build state: `READY`; database health, unauthenticated API guard and invalid-login response verified.
+- Historical preview: `https://siddhi-lk049nt40-bchbenjamin.vercel.app` (expired/removed; it is not the current deployment).
+- The previous preview had been smoke-tested when it was available; it should not be treated as a live URL.
 - `GET /api/health` returned `{"status":"healthy","app":"Siddhi","database":"connected"}`.
 - Unauthenticated `GET /api/v1/students` returned HTTP 401 `Authentication required`, not 501.
 - Synthetic invalid login returned HTTP 401 `Invalid email or password`.

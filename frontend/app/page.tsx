@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
-import { SIDDHI_PLATFORM_URL } from "../src/config";
-import { Badge } from "../src/components/Badge";
-import { Button } from "../src/components/Button";
-import { Card } from "../src/components/Card";
-import { EyebrowLabel } from "../src/components/EyebrowLabel";
-import { SectionHeading } from "../src/components/SectionHeading";
-import "./page.css";
+import { SIDDHI_PLATFORM_URL } from "../src/marketing/config";
+import { Badge } from "../src/marketing/components/Badge";
+import { Button } from "../src/marketing/components/Button";
+import { Card } from "../src/marketing/components/Card";
+import { EyebrowLabel } from "../src/marketing/components/EyebrowLabel";
+import { SectionHeading } from "../src/marketing/components/SectionHeading";
+import { LandingLayout } from "../src/marketing/LandingLayout";
+
 
 export const metadata: Metadata = {
   title: "Siddhi | IEP Tracking Platform",
@@ -130,7 +131,7 @@ const policies = [
 
 export default function HomePage() {
   return (
-    <>
+    <LandingLayout>
       <section className="product-hero section--dark">
         <div className="page-container product-hero__inner">
           <div className="product-hero__copy">
@@ -389,6 +390,6 @@ export default function HomePage() {
           </Button>
         </div>
       </section>
-    </>
+    </LandingLayout>
   );
 }

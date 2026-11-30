@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
-import { EyebrowLabel } from "../../src/components/EyebrowLabel";
-import "./about.css";
+import { EyebrowLabel } from "../../src/marketing/components/EyebrowLabel";
+import { LandingLayout } from "../../src/marketing/LandingLayout";
+
 
 export const metadata: Metadata = {
   title: "About Us",
@@ -9,6 +10,7 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   return (
+    <LandingLayout>
     <section className="about-placeholder section--dark">
       <div className="page-container about-placeholder__inner">
         <EyebrowLabel>ABOUT SIDDHI</EyebrowLabel>
@@ -20,5 +22,6 @@ export default function AboutPage() {
         <span className="about-placeholder__index" aria-hidden="true">S / 03</span>
       </div>
     </section>
+    </LandingLayout>
   );
 }
